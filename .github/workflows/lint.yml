@@ -33,7 +33,7 @@ jobs:
       
   docker:
     needs: [code]
-    runs-on: uubuntu-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Login Docker
