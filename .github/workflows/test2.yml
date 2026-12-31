@@ -1,0 +1,11 @@
+name: hello-cicd
+on: 
+  workflow_dispatch:
+    
+jobs:
+  my-jobs :
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: hello cicd
+        run: echo "hello this is my first cicd pipe line"

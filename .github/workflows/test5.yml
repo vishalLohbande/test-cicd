@@ -1,0 +1,33 @@
+name: CICD Pipeline
+on: 
+  workflow_dispatch:
+
+jobs:
+
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code Step
+        run: echo "Code Ready"
+
+  build:
+    needs: [code]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Code
+        run: echo "Build the application"
+        
+  test:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Code
+        run: echo "Test my Application"
+
+  deploy: 
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy the Application
+        run: echo "Deploy application successfully"
+  
