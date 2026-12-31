@@ -1,13 +1,10 @@
-name: cicd-hello
-on : 
-  workflow_dispatch:
-
+nam4e: My-CiCd-test
+on: workflow_dispatch
 
 jobs:
-  say-hello :
+  my-jfirst-job:
     runs-on: ubuntu-latest
 
     steps:
-      - name : hello say to everyone
-        run: echo "say hello to everyone"
-      
+      - name: Hello Vishal as a Full stack developer
+        run: echo "Hello, My 2027 target is to creack the interview as full stack developer"
