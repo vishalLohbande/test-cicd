@@ -18,9 +18,11 @@ jobs:
       # This steps will install the tool
       - name: Install linter
         run: pip install ruff
+
+      #This step will run the linter
+      - name: Check the file for linting
+        run: ruff check .
         
-      - name: run the app.py file
-        run: python3 ../app.py
       
    
       
