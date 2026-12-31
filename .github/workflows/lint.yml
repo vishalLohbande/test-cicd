@@ -19,4 +19,6 @@ jobs:
       - name: Install linter
         run: pip install ruff
 
+      - name: Run python code
+        run: python3 app.py
       
