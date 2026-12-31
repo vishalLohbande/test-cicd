@@ -19,6 +19,12 @@ jobs:
       - name: Install linter
         run: pip install ruff
 
-      - name: Run python code
+  test :
+    needs: [code]
+    runs-on: ubuntu-latest
+    steps:
+      - name: run the app.py file
         run: python3 app.py
+      
+   
       
