@@ -1,4 +1,4 @@
-nam4e: My-CiCd-test
+name: My-CiCd-test
 on: workflow_dispatch
 
 jobs:
