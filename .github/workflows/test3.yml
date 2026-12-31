@@ -1,0 +1,29 @@
+name: Complete cicd Pipeline
+
+on: 
+  workflow_dispatch:
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name : code stage
+        run : echo "Code Step"
+
+  build :
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compile Code
+        run: echo "Compile my code"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Code
+        run: echo "Test My Code"
+
+  deploy: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy on EC2
+        run: echo "Dployed successfully"
