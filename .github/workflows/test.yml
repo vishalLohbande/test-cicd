@@ -1,1 +1,14 @@
+name : hello-cicd
+
+on: 
+  workflow_dispatch:
+
+jobs:
+  hello-cicd :
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: hello from my first cicd
+        run: echo "Hello this is my first cicd workflow"
+  
 
