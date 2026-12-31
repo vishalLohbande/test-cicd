@@ -1,10 +1,1 @@
-name: My-CiCd-test
-on: workflow_dispatch
 
-jobs:
-  my-jfirst-job:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Hello Vishal as a Full stack developer
-        run: echo "Hello, My 2027 target is to creack the interview as full stack developer"
