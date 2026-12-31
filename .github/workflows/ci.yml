@@ -1,1 +1,13 @@
 # Goal : Build the image for the java application and push to the Docker hub
+
+name: Image Docker hub push
+
+on: 
+  push:
+    branches:
+      - main
+
+jobs:
+
+  image-build :
+  
