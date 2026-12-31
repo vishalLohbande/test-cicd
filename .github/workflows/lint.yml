@@ -1,0 +1,15 @@
+# What is the goal for worlflow 
+# Goal : Check the lint indentation or synatx of the code
+
+name: Auto Linter
+on: 
+  push:
+    paths: ".py"
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    # This steps automatically clone the into the current branch into the runner
+    steps:
+      - name: Checkout/clone the code
+        uses: actions/checkout@v7
