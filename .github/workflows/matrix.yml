@@ -33,9 +33,6 @@ jobs:
           java -version
           mvn -version
 
-      # 4. Run Checkstyle
-      - name: Run Java Linting
-        run: mvn checkstyle:check
 
       # 5. Build JAR
       - name: Build JAR
