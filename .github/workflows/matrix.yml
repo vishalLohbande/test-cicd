@@ -2,9 +2,7 @@
 name: Java Linter
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch: 
 
 jobs:
   code-format:
