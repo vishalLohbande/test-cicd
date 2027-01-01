@@ -1,0 +1,51 @@
+# Goal to Install multiple version of the java and do linting for the multiple versions
+name: java liniter
+on: 
+   push:
+     branches:
+       - main
+
+jobs:
+  code-format:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        java-version: ['17', '21', '25']
+    
+    steps:
+    # 1. Checkout Source Code
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+    # 2. Install Java Versions
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java-version }}
+          cache: maven
+          
+      # 3. Verify the java Versions
+      - name: Check Java versions
+        run: |
+          java -version
+          mavn -version
+
+      # 4. Run the Checkstyle Linting
+      - name: Run Java Linting
+        run: mvn checkstyle:check
+
+      # 5. Build Jar file
+      - name: Build Jar
+        run: mvn clean package -DskipTests
+
+      # 
+
+
+
+
+
+
+          
