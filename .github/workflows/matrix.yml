@@ -1,57 +1,69 @@
-# Goal to Install multiple version of the java and do linting for the multiple versions
-name: java liniter
-on: 
-   push:
-     branches:
-       - main
+
+name: Java Linter
+
+on:
+  push:
+    branches:
+      - main
 
 jobs:
   code-format:
+    name: Java Lint - JDK ${{ matrix.java-version }}
     runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
       matrix:
         java-version: ['17', '21', '25']
-    
+
     steps:
-    # 1. Checkout Source Code
+      # 1. Checkout Source Code
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-    # 2. Install Java Versions
+      # 2. Install Java
       - name: Setup Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: ${{ matrix.java-version }}
           cache: maven
-          
-      # 3. Verify the java Versions
-      - name: Check Java versions
+
+      # 3. Verify Java and Maven
+      - name: Check Java Version
         run: |
           java -version
-          mavn -version
+          mvn -version
 
-      # 4. Run the Checkstyle Linting
+      # 4. Run Checkstyle
       - name: Run Java Linting
         run: mvn checkstyle:check
 
-      # 5. Build Jar file
-      - name: Build Jar
+      # 5. Build JAR
+      - name: Build JAR
         run: mvn clean package -DskipTests
 
-      # 6. Docker Login
+  docker-build:
+    name: Docker Build and Push
+    runs-on: ubuntu-latest
+    needs: code-format
+
+    steps:
+      # 1. Checkout Source Code
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      # 2. Docker Login
       - name: Docker Login
         uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # 7. Docker Build and Push
-      - name: Build and Push
-        uses: docker/build-push-action@v4
-
-
-
-
-
-
-          
+      # 3. Docker Build and Push
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/java-linter-app:latest
